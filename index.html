@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Danh sách Ban Phụ huynh</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+        }
+
+        /* Card-specific styles for the list items */
+        .member-card {
+            border-radius: 1rem;
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+            background-color: #ffffff;
+            border: 1px solid #e5e7eb;
+        }
+
+        .member-card:hover {
+            transform: translateY(-0.5rem);
+            box-shadow: 0 1rem 2rem rgba(0, 0, 0, 0.1);
+        }
+
+        /* Badge for position */
+        .position-badge {
+            font-size: 0.875rem;
+            padding: 0.375rem 1rem;
+            border-radius: 9999px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.05);
+        }
+
+        .position-truongban { background-color: #fee2e2; color: #dc2626; }
+        .position-phoban { background-color: #fef3c7; color: #d97706; }
+        .position-uyvien { background-color: #dbeafe; color: #2563eb; }
+        .position-thanhvien { background-color: #e5e7eb; color: #4b5563; }
+
+        /* Icon links and buttons */
+        .icon-link {
+            transition: color 0.2s;
+        }
+        .icon-link:hover {
+            color: #4338ca;
+        }
+        .btn-action {
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            transition: background-color 0.2s ease-in-out, transform 0.2s ease-in-out;
+        }
+        .btn-edit {
+            background-color: #3b82f6;
+            color: white;
+        }
+        .btn-edit:hover {
+            background-color: #2563eb;
+            transform: translateY(-2px);
+        }
+        .btn-delete {
+            background-color: #ef4444;
+            color: white;
+        }
+        .btn-delete:hover {
+            background-color: #dc2626;
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen p-4 md:p-8">
+    <div class="w-full max-w-4xl bg-white rounded-3xl shadow-2xl p-6 md:p-12">
+        <header class="text-center mb-10">
+            <h1 class="text-3xl md:text-5xl font-extrabold text-gray-800 mb-2">
+                Danh sách Ban Phụ huynh
+            </h1>
+            <p class="text-lg text-gray-600">Trường THPT Đỗ Mười</p>
+        </header>
+
+        <main class="space-y-12">
+            <section id="member-form-section" class="bg-gray-50 p-8 rounded-2xl shadow-inner border border-gray-200">
+                <h2 class="text-2xl font-bold text-gray-700 mb-6">Thêm thành viên mới</h2>
+                <form id="member-form" class="space-y-4">
+                    <div>
+                        <label for="fullName" class="block text-sm font-medium text-gray-700">Họ và tên</label>
+                        <input type="text" id="fullName" required
+                               class="mt-1 block w-full rounded-lg border-gray-300 shadow-sm focus:border-indigo-500 focus:ring focus:ring-indigo-200 focus:ring-opacity-50 p-3">
+                    </div>
+                    <div>
+                        <label for="className" class="block text-sm font-medium text-gray-700">Lớp</label>
+                        <select id="className" required
+                                class="mt-1 block w-full rounded-lg border-gray-300 shadow-sm focus:border-indigo-500 focus:ring focus:ring-indigo-200 focus:ring-opacity-50 p-3">
+                            <option value="10A1">10A1</option>
+                            <option value="10A2">10A2</option>
+                            <option value="10A3">10A3</option>
+                            <option value="10A4">10A4</option>
+                            <option value="10A5">10A5</option>
+                            <option value="10A6">10A6</option>
+                            <option value="10A7">10A7</option>
+                            <option value="10D1">10D1</option>
+                            <option value="10D2">10D2</option>
+                            <option value="10D3">10D3</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="phone" class="block text-sm font-medium text-gray-700">Số điện thoại</label>
+                        <input type="tel" id="phone" required
+                               class="mt-1 block w-full rounded-lg border-gray-300 shadow-sm focus:border-indigo-500 focus:ring focus:ring-indigo-200 focus:ring-opacity-50 p-3">
+                    </div>
+                    <div>
+                        <label for="address" class="block text-sm font-medium text-gray-700">Địa chỉ</label>
+                        <input type="text" id="address" required
+                               class="mt-1 block w-full rounded-lg border-gray-300 shadow-sm focus:border-indigo-500 focus:ring focus:ring-indigo-200 focus:ring-opacity-50 p-3">
+                    </div>
+                    <div>
+                        <label for="position" class="block text-sm font-medium text-gray-700">Chức vụ</label>
+                        <select id="position" required
+                                class="mt-1 block w-full rounded-lg border-gray-300 shadow-sm focus:border-indigo-500 focus:ring focus:ring-indigo-200 focus:ring-opacity-50 p-3">
+                            <option value="Trưởng ban">Trưởng ban</option>
+                            <option value="Phó ban">Phó ban</option>
+                            <option value="Ủy viên">Ủy viên</option>
+                            <option value="Thành viên">Thành viên</option>
+                        </select>
+                    </div>
+                    <button type="submit" id="submit-button"
+                            class="w-full bg-indigo-600 text-white font-bold py-3 px-4 rounded-lg hover:bg-indigo-700 transition duration-300 ease-in-out shadow-lg transform hover:scale-105">
+                        Thêm thành viên
+                    </button>
+                    <p id="error-message" class="text-red-500 text-center text-sm mt-2"></p>
+                </form>
+            </section>
+
+            <hr class="border-gray-300">
+
+            <section>
+                <h2 class="text-2xl font-bold text-gray-700 mb-6">Danh sách thành viên</h2>
+                <div id="member-list" class="space-y-6">
+                    <p id="loading-message" class="text-center text-gray-500">Đang tải dữ liệu...</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-app.js";
+        import { getFirestore, collection, addDoc, onSnapshot, getDoc, doc, updateDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-firestore.js";
+        import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-auth.js";
+    
+        // Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyBCXhxdFABYcdjaXZyEXoaoSkn0krIfzlc",
+            authDomain: "phuhuynh-eaa51.firebaseapp.com",
+            projectId: "phuhuynh-eaa51",
+            storageBucket: "phuhuynh-eaa51.firebasestorage.app",
+            messagingSenderId: "855613904846",
+            appId: "1:855613904846:web:c2586e80aa0a038ae53d9f"
+        };
+        
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        const auth = getAuth(app);
+    
+        const form = document.getElementById('member-form');
+        const memberListContainer = document.getElementById('member-list');
+        const submitButton = document.getElementById('submit-button');
+        const formSection = document.getElementById('member-form-section');
+        const classNameSelect = document.getElementById('className');
+        const positionSelect = document.getElementById('position');
+        const errorMessage = document.getElementById('error-message');
+    
+        let currentEditingDocId = null;
+        let currentUserId = null;
+        let existingClasses = new Set();
+        let existingPositions = {};
+    
+        // --- Firebase Auth & Listener Setup ---
+        const setupFirebase = async () => {
+            try {
+                await signInAnonymously(auth);
+                
+                onAuthStateChanged(auth, (user) => {
+                    if (user) {
+                        currentUserId = user.uid;
+                        console.log("Đã xác thực người dùng ẩn danh thành công! UID:", currentUserId);
+                        setupFirestoreListener();
+                    } else {
+                        memberListContainer.innerHTML = '<p class="text-center text-red-500">Lỗi xác thực. Vui lòng thử lại.</p>';
+                    }
+                });
+            } catch (error) {
+                console.error("Lỗi khi khởi tạo Firebase:", error);
+                memberListContainer.innerHTML = '<p class="text-center text-red-500">Lỗi khi kết nối với máy chủ. Vui lòng kiểm tra console.</p>';
+            }
+        };
+    
+        const setupFirestoreListener = () => {
+            const memberCollectionRef = collection(db, "members");
+            const positionOrder = ['Trưởng ban', 'Phó ban', 'Ủy viên', 'Thành viên'];
+    
+            onSnapshot(memberCollectionRef, (snapshot) => {
+                const members = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+                
+                // Cập nhật các lớp và chức vụ đã tồn tại
+                existingClasses.clear();
+                existingPositions = {};
+                members.forEach(member => {
+                    existingClasses.add(member.className);
+                    existingPositions[member.position] = (existingPositions[member.position] || 0) + 1;
+                });
+    
+                members.sort((a, b) => positionOrder.indexOf(a.position) - positionOrder.indexOf(b.position));
+                renderMembers(members);
+                updateFormDropdowns();
+    
+                if (members.length >= 10) {
+                    formSection.style.display = 'none';
+                } else {
+                    formSection.style.display = 'block';
+                }
+            }, (error) => {
+                console.error("Lỗi khi lắng nghe dữ liệu:", error);
+                memberListContainer.innerHTML = '<p class="text-center text-red-500">Lỗi khi lấy dữ liệu. Vui lòng kiểm tra kết nối mạng.</p>';
+            });
+        };
+    
+        const updateFormDropdowns = () => {
+            // Cập nhật dropdown lớp
+            Array.from(classNameSelect.options).forEach(option => {
+                if (existingClasses.has(option.value)) {
+                    option.style.display = 'none';
+                } else {
+                    option.style.display = 'block';
+                }
+            });
+    
+            // Cập nhật dropdown chức vụ
+            Array.from(positionSelect.options).forEach(option => {
+                const position = option.value;
+                const count = existingPositions[position] || 0;
+                
+                let limit = 0;
+                if (position === 'Trưởng ban') limit = 1;
+                else if (position === 'Phó ban') limit = 1;
+                else if (position === 'Ủy viên') limit = 3;
+                else if (position === 'Thành viên') limit = 5;
+    
+                if (count >= limit) {
+                    option.style.display = 'none';
+                } else {
+                    option.style.display = 'block';
+                }
+            });
+        };
+    
+        // --- Render Members to UI ---
+        const renderMembers = (members) => {
+            if (members.length === 0) {
+                memberListContainer.innerHTML = '<p id="loading-message" class="text-center text-gray-500">Chưa có thành viên nào.</p>';
+                return;
+            }
+            memberListContainer.innerHTML = '';
+            
+            members.forEach((member, index) => {
+                const memberCard = document.createElement('div');
+                memberCard.className = 'member-card flex flex-col md:flex-row bg-white p-6 rounded-2xl shadow-md border border-gray-200 items-start md:items-center space-y-4 md:space-y-0 md:space-x-6';
+                
+                let badgeClass = '';
+                switch (member.position) {
+                    case 'Trưởng ban': badgeClass = 'position-truongban'; break;
+                    case 'Phó ban': badgeClass = 'position-phoban'; break;
+                    case 'Ủy viên': badgeClass = 'position-uyvien'; break;
+                    default: badgeClass = 'position-thanhvien';
+                }
+    
+                let buttonsHTML = '';
+                if (currentUserId && member.userId === currentUserId) {
+                    buttonsHTML = `
+                        <button onclick="window.editMember('${member.id}')" class="btn-action btn-edit text-xs">Sửa</button>
+                        <button onclick="window.deleteMember('${member.id}')" class="btn-action btn-delete text-xs">Xóa</button>
+                    `;
+                }
+    
+                memberCard.innerHTML = `
+                    <div class="flex items-center space-x-4 mb-2 md:mb-0 w-full md:w-auto">
+                        <span class="text-xl font-bold text-gray-500 w-6">${index + 1}.</span>
+                        <span class="position-badge ${badgeClass}">${member.position}</span>
+                    </div>
+                    <div class="flex-1 w-full">
+                        <h3 class="text-lg font-bold text-gray-800">${member.fullName}</h3>
+                        <p class="text-sm text-gray-600 mt-1"><strong>Lớp:</strong> ${member.className}</p>
+                        <p class="text-sm text-gray-600 mt-1"><strong>SĐT:</strong> <a href="tel:${member.phone.replace(/[\s-()]/g, '')}" class="text-indigo-600 hover:underline">${member.phone}</a></p>
+                        <p class="text-sm text-gray-600 mt-1"><strong>Địa chỉ:</strong> <a href="http://maps.google.com/?q=${encodeURIComponent(member.address)}" target="_blank" class="text-indigo-600 hover:underline">${member.address}</a></p>
+                    </div>
+                    <div class="flex space-x-2 mt-2 md:mt-0">
+                        ${buttonsHTML}
+                    </div>
+                `;
+                memberListContainer.appendChild(memberCard);
+            });
+        };
+    
+        // --- Form Submission Handler ---
+        form.addEventListener('submit', async (event) => {
+            event.preventDefault();
+    
+            if (!currentUserId) {
+                showError("Lỗi: Không thể xác định người dùng. Vui lòng thử lại.");
+                return;
+            }
+            
+            // Validate position limits
+            const selectedPosition = positionSelect.value;
+            const count = existingPositions[selectedPosition] || 0;
+            let limit = 0;
+            if (selectedPosition === 'Trưởng ban') limit = 1;
+            else if (selectedPosition === 'Phó ban') limit = 1;
+            else if (selectedPosition === 'Ủy viên') limit = 3;
+            else if (selectedPosition === 'Thành viên') limit = 5;
+
+            if (currentEditingDocId === null && count >= limit) {
+                showError(`Đã đủ số lượng ${selectedPosition} (${limit} người). Vui lòng chọn chức vụ khác.`);
+                return;
+            }
+
+            const memberData = {
+                fullName: form.fullName.value,
+                className: form.className.value,
+                phone: form.phone.value,
+                address: form.address.value,
+                position: selectedPosition,
+                createdAt: new Date(),
+                userId: currentUserId
+            };
+    
+            try {
+                submitButton.innerText = 'Đang xử lý...';
+                submitButton.disabled = true;
+                hideError();
+    
+                const memberCollectionRef = collection(db, "members");
+    
+                if (currentEditingDocId) {
+                    await updateDoc(doc(memberCollectionRef, currentEditingDocId), memberData);
+                    currentEditingDocId = null;
+                } else {
+                    await addDoc(memberCollectionRef, memberData);
+                }
+    
+                form.reset();
+            } catch (e) {
+                console.error("Lỗi khi thêm/sửa tài liệu:", e);
+                showError("Đã xảy ra lỗi khi lưu dữ liệu. Vui lòng kiểm tra console.");
+            } finally {
+                submitButton.innerText = currentEditingDocId ? 'Lưu chỉnh sửa' : 'Thêm thành viên';
+                submitButton.disabled = false;
+            }
+        });
+    
+        // --- Global Functions (for onclick events) ---
+        window.deleteMember = async (docId) => {
+            const memberDocRef = doc(db, "members", docId);
+            if (confirm('Bạn có chắc chắn muốn xóa thành viên này?')) {
+                try {
+                    await deleteDoc(memberDocRef);
+                } catch (e) {
+                    console.error("Lỗi khi xóa tài liệu:", e);
+                    showError("Đã xảy ra lỗi khi xóa dữ liệu. Vui lòng kiểm tra console.");
+                }
+            }
+        };
+    
+        window.editMember = async (docId) => {
+            const memberDocRef = doc(db, "members", docId);
+            
+            try {
+                const memberDoc = await getDoc(memberDocRef);
+                if (memberDoc.exists()) {
+                    const memberToEdit = memberDoc.data();
+                    document.getElementById('fullName').value = memberToEdit.fullName;
+                    document.getElementById('className').value = memberToEdit.className;
+                    document.getElementById('phone').value = memberToEdit.phone;
+                    document.getElementById('address').value = memberToEdit.address;
+                    document.getElementById('position').value = memberToEdit.position;
+                    
+                    currentEditingDocId = docId;
+                    submitButton.innerText = 'Lưu chỉnh sửa';
+                }
+            } catch (e) {
+                console.error("Lỗi khi lấy dữ liệu để chỉnh sửa:", e);
+                showError("Đã xảy ra lỗi. Vui lòng kiểm tra console.");
+            }
+        };
+
+        const showError = (message) => {
+            errorMessage.innerText = message;
+        };
+
+        const hideError = () => {
+            errorMessage.innerText = '';
+        };
+        
+        setupFirebase();
+    </script>
+</body>
+</html>
